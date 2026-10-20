@@ -52,6 +52,8 @@ android {
         minSdk = 28
         targetSdk = 36
         applicationId = "org.isoron.uhabits"
+        manifestPlaceholders["appLabel"] = "@string/main_activity_title"
+        resValue("string", "application_id", "org.isoron.uhabits")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -78,6 +80,15 @@ android {
         debug {
             enableUnitTestCoverage = true
         }
+
+        create("personal") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".personal"
+            versionNameSuffix = "-personal"
+            manifestPlaceholders["appLabel"] = "Loop (Custom)"
+            resValue("string", "application_id", "org.isoron.uhabits.personal")
+            matchingFallbacks += "debug"
+        }
     }
 
     compileOptions {
@@ -93,6 +104,7 @@ android {
     }
     buildFeatures {
         buildConfig = true
+        resValues = true
         viewBinding = true
     }
     lint.abortOnError = false
